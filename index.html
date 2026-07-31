@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IN DER NATUR — немецкая лексика: на природе</title>
+<meta name="description" content="Немецкий язык, тема «На природе»: шесть сред обитания, полевой определитель на 62 слова, предлоги места Wohin/Wo, составные слова и множественное число.">
+<meta name="theme-color" content="#0C0C0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230C0C0C'/><rect x='4' y='4' width='24' height='24' fill='none' stroke='%23FFCB05' stroke-width='3'/></svg>">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><b id="progressFill"></b></div>
+
+<header class="masthead" id="masthead">
+  <a class="mast__brand" href="#top">
+    <span class="mast__mark" aria-hidden="true"></span>
+    <span class="mast__name">LEXICA</span>
+  </a>
+  <nav class="mast__nav">
+    <a href="#lebensraeume">Среды</a>
+    <a href="#bestimmung">Определитель</a>
+    <a href="#sprachlabor">Грамматика</a>
+    <a href="#zahlen">Цифры</a>
+    <a href="#feld">Заметка</a>
+    <a href="#pruefung">Проверка</a>
+  </nav>
+  <button class="mast__burger" id="burger" aria-label="Разделы" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<div class="drawer" id="drawer">
+  <a href="#lebensraeume"><b>01</b> Среды обитания</a>
+  <a href="#bestimmung"><b>02</b> Полевой определитель</a>
+  <a href="#sprachlabor"><b>03</b> Языковая лаборатория</a>
+  <a href="#zahlen"><b>04</b> В цифрах</a>
+  <a href="#feld"><b>05</b> Полевая заметка</a>
+  <a href="#pruefung"><b>06</b> Проверка</a>
+</div>
+
+<main id="top">
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <canvas class="cover__img" id="coverCanvas" aria-label="Панорама горного хребта на рассвете"></canvas>
+  <div class="cover__grain" aria-hidden="true"></div>
+  <div class="cover__shade" aria-hidden="true"></div>
+  <div class="cover__inner">
+    <p class="cover__kicker"><span class="rule"></span>Lexica · Выпуск 12 · Deutsch A1—B1</p>
+    <h1 class="cover__title">In der<br>Natur</h1>
+    <p class="cover__deck">Шесть сред обитания, 62 слова с полевыми иллюстрациями и главный механизм темы: предлоги, которые меняют падеж вместе со смыслом.</p>
+    <div class="cover__meta">
+      <span>Текст и разбор — методика Lexica</span>
+      <span>Иллюстрации сгенерированы кодом</span>
+    </div>
+  </div>
+  <p class="cover__scroll" aria-hidden="true">Листайте вниз</p>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="sec sec--intro">
+  <div class="wrap wrap--narrow">
+    <p class="dek">Почему природа — лучшая тема для второго месяца немецкого</p>
+    <div class="cols">
+      <p class="drop">Тема «на природе» кажется декоративной: набор существительных, который можно выучить и забыть. На деле это единственная бытовая тема, где сразу три грамматических механизма работают одновременно и на понятном материале.</p>
+      <p>Во-первых, здесь живут <b>Wechselpräpositionen</b> — девять предлогов, которые управляют то винительным, то дательным падежом. Разница между «идём в лес» и «мы в лесу» в немецком выражается не словом, а падежом. Никакая другая тема не даёт столько естественных пар для тренировки.</p>
+      <p>Во-вторых, природная лексика полностью состоит из <b>составных слов</b>. Waldweg, Bergspitze, Sonnenaufgang — разобрав десяток, вы перестаёте бояться длинных немецких существительных вообще.</p>
+      <p>В-третьих, именно здесь встречаются все пять типов <b>множественного числа</b>, включая умлаут без окончания: der Vogel — die Vögel. Выучив эти двенадцать слов, вы получаете модель для нескольких сотен.</p>
+      <p class="note">Материал построен как выпуск журнала: сначала среда, потом определитель, потом язык. Каждое немецкое слово и каждая строка озвучены — нажмите на них.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 LEBENSRÄUME ============ -->
+<section class="sec sec--dark" id="lebensraeume">
+  <div class="wrap">
+    <header class="shead">
+      <p class="shead__no">01</p>
+      <h2 class="shead__t">Lebensräume</h2>
+      <p class="shead__d">Шесть сред обитания. Каждая даёт свой набор существительных и свою пару предлогов: <i>wohin</i> — куда, <i>wo</i> — где.</p>
+    </header>
+  </div>
+  <div id="habitats"></div>
+</section>
+
+<!-- ============ 02 BESTIMMUNGSBUCH ============ -->
+<section class="sec" id="bestimmung">
+  <div class="wrap">
+    <header class="shead">
+      <p class="shead__no">02</p>
+      <h2 class="shead__t">Полевой определитель</h2>
+      <p class="shead__d">62 слова с иллюстрациями, артиклем, формой множественного числа и примером. Нажмите на карточку — слово прозвучит, пример раскроется.</p>
+    </header>
+
+    <div class="artkey">
+      <span>Род:</span>
+      <i class="key key--der">der</i><i class="key key--die">die</i><i class="key key--das">das</i>
+      <span class="artkey__hint">Цвет полосы слева на карточке повторяет род.</span>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <p class="tabnote" id="tabnote"></p>
+    <div class="guide" id="guide"></div>
+  </div>
+</section>
+
+<!-- ============ 03 SPRACHLABOR ============ -->
+<section class="sec sec--paper" id="sprachlabor">
+  <div class="wrap">
+    <header class="shead">
+      <p class="shead__no">03</p>
+      <h2 class="shead__t">Языковая лаборатория</h2>
+      <p class="shead__d">Четыре механизма, которые превращают список слов в способность говорить. Разбираем по порядку сложности.</p>
+    </header>
+    <div id="gram"></div>
+
+    <h3 class="h3">Шесть ошибок, которые слышно сразу</h3>
+    <div class="fallen" id="fallen"></div>
+  </div>
+</section>
+
+<!-- ============ 04 ZAHLEN ============ -->
+<section class="sec sec--dark" id="zahlen">
+  <div class="wrap">
+    <header class="shead">
+      <p class="shead__no">04</p>
+      <h2 class="shead__t">Германия в цифрах</h2>
+      <p class="shead__d" id="zahlenLead"></p>
+    </header>
+    <div class="figures" id="figures"></div>
+    <button class="btn btn--ghost" id="zahlenSay"><span>Прослушать формулировку</span></button>
+  </div>
+</section>
+
+<!-- ============ 05 FELDNOTIZ ============ -->
+<section class="sec" id="feld">
+  <div class="wrap">
+    <header class="shead">
+      <p class="shead__no">05</p>
+      <h2 class="shead__t">Полевая заметка</h2>
+      <p class="shead__d" id="notizSub"></p>
+    </header>
+
+    <div class="two">
+      <article class="notiz">
+        <div class="notiz__ctrl">
+          <button class="btn" id="playNotiz"><span>Прослушать целиком</span></button>
+          <button class="btn btn--ghost" id="stopNotiz"><span>Стоп</span></button>
+        </div>
+        <div id="notizLines"></div>
+      </article>
+
+      <aside class="dlg">
+        <h3 class="h4">Диалог</h3>
+        <div class="notiz__ctrl">
+          <button class="btn" id="playDlg"><span>Прослушать</span></button>
+          <button class="btn btn--ghost" id="stopDlg"><span>Стоп</span></button>
+        </div>
+        <div id="dlgLines"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 PRÜFUNG ============ -->
+<section class="sec sec--paper" id="pruefung">
+  <div class="wrap wrap--narrow">
+    <header class="shead">
+      <p class="shead__no">06</p>
+      <h2 class="shead__t">Проверка</h2>
+      <p class="shead__d">Десять заданий пяти типов: узнать по иллюстрации, вспомнить перевод, поставить артикль, образовать множественное и выбрать падеж после предлога.</p>
+    </header>
+
+    <div class="quiz" id="quiz">
+      <div class="quiz__start" id="quizStart">
+        <p class="quiz__lead">10 заданий · около трёх минут</p>
+        <button class="btn btn--solid" id="quizGo"><span>Начать</span></button>
+      </div>
+
+      <div class="quiz__play" id="quizPlay" hidden>
+        <div class="quiz__bar"><b id="quizBar"></b></div>
+        <div class="quiz__meta"><span id="quizNo">1 / 10</span><span id="quizType"></span></div>
+        <div class="quiz__stage"><span class="quiz__ico" id="quizIco" hidden></span><p class="quiz__q" id="quizQ"></p></div>
+        <div class="quiz__opts" id="quizOpts"></div>
+        <p class="quiz__fb" id="quizFb"></p>
+      </div>
+
+      <div class="quiz__end" id="quizEnd" hidden>
+        <p class="quiz__score" id="quizScore">0/10</p>
+        <p class="quiz__verdict" id="quizVerdict"></p>
+        <button class="btn btn--solid" id="quizAgain"><span>Пройти ещё раз</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <p class="colophon__t">Lexica · Выпуск 12 — In der Natur</p>
+    <p class="colophon__n">Все иллюстрации и панорамы сгенерированы кодом в браузере: пейзажи — послойный фрактальный шум на canvas, значки — штриховые SVG. Внешних изображений нет. Озвучка — Web Speech API, голос <span>de-DE</span>.</p>
+    <p class="colophon__n">Самостоятельный учебный проект. Не связан ни с одним издательством.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
