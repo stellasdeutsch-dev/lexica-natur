@@ -34,7 +34,7 @@ const HABITATS = [
   },
   {
     id:'see', scene:'see', art:'der', de:'See', ru:'Озеро',
-    cap:'Der See — озеро, die See — море. Одна буква артикля меняет географию: в немецком род иногда важнее корня.',
+    cap:'Der See — озеро, die See — море. Один артикль меняет географию: в немецком род иногда важнее корня.',
     wohin:'Wir fahren an den See.', wo:'Wir sind am See.',
     words:[
       { art:'das', de:'Wasser',  ru:'вода',    ic:'wasser' },
@@ -60,7 +60,7 @@ const HABITATS = [
   },
   {
     id:'fluss', scene:'fluss', art:'der', de:'Fluss', ru:'Река',
-    cap:'Рейн, Эльба, Дунай — реки в немецком почти всегда мужского рода, кроме тех, что кончаются на -e и -a: die Elbe, die Donau.',
+    cap:'Рейн это der Rhein, а Эльба и Дунай это die Elbe и die Donau. Большинство рек в Германии женского рода. Der Rhein, der Main и der Neckar самые известные исключения.',
     wohin:'Wir gehen an den Fluss.', wo:'Wir sitzen am Fluss.',
     words:[
       { art:'die', de:'Brücke',      ru:'мост',      ic:'weg' },
@@ -126,7 +126,7 @@ const GUIDE = [
 },
 {
   key:'tiere', tab:'Tiere', title:'Животные',
-  note:'Внимание на род: das Eichhörnchen и das Reh — средний, потому что уменьшительные на -chen всегда das.',
+  note:'Внимание на род: das Eichhörnchen среднего рода, потому что слова на -chen всегда das. Das Reh тоже среднего, но это надо просто запомнить.',
   items:[
     { art:'der', de:'Vogel',         pl:'die Vögel',           ru:'птица',   ic:'vogel',         ex:'Ein Vogel singt im Baum.',        exru:'Птица поёт на дереве.' },
     { art:'der', de:'Fisch',         pl:'die Fische',          ru:'рыба',    ic:'fisch',         ex:'Im See gibt es viele Fische.',    exru:'В озере много рыбы.' },
@@ -211,7 +211,7 @@ const GRAMMATIK = [
   id:'komposita',
   no:'02',
   title:'Составные слова: конструктор природы',
-  lead:'Немецкий не заимствует — он склеивает. Род и множественное берутся от <b>последнего</b> слова, ударение падает на <b>первое</b>.',
+  lead:'Немецкий любит склеивать. Род и множественное берутся от <b>последнего</b> слова, ударение падает на <b>первое</b>.',
   chain:[
     { a:'der Wald', b:'der Weg',    r:'der Waldweg',      ru:'лесная тропа' },
     { a:'das Wasser', b:'der Fall', r:'der Wasserfall',   ru:'водопад' },
@@ -226,7 +226,7 @@ const GRAMMATIK = [
   id:'plural',
   no:'03',
   title:'Множественное число: пять типов',
-  lead:'Природная лексика — идеальный полигон: здесь встречаются все пять моделей множественного, включая умлаут без окончания.',
+  lead:'Природная лексика — идеальный полигон: здесь встречаются пять моделей множественного, включая умлаут без окончания.',
   table:{
     head:['Единственное', 'Множественное'],
     rows:[
