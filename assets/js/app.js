@@ -399,7 +399,7 @@ function player(host, lines, render, getDe) {
       $('#quizFb').innerHTML = 'Правильно: <b>' + q.right + '</b>' + (q.why ? ' — ' + q.why : '');
     }
     Speech.say(q.say);
-    setTimeout(() => { i++; if (i >= TOTAL) finish(); else render(); }, ok ? 1000 : 2100);
+    setTimeout(() => { i++; if (i >= TOTAL) finish(); else render(); }, ok ? (q.why ? 2200 : 1300) : 3200);
   }
 
   function finish() {

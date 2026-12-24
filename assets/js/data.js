@@ -21,7 +21,7 @@ const HABITATS = [
   },
   {
     id:'berge', scene:'berge', art:'die', de:'Berge', ru:'Горы',
-    cap:'Альпы занимают меньше процента страны, но задают всю немецкую культуру прогулки: Wandern — это не спорт, это способ провести воскресенье.',
+    cap:'Альпы занимают всего пару процентов страны, но задают всю немецкую культуру прогулки: Wandern — это не спорт, это способ провести воскресенье.',
     wohin:'Wir fahren in die Berge.', wo:'Wir sind in den Bergen.',
     words:[
       { art:'der', de:'Gipfel',   ru:'вершина',  ic:'berg' },
@@ -60,7 +60,7 @@ const HABITATS = [
   },
   {
     id:'fluss', scene:'fluss', art:'der', de:'Fluss', ru:'Река',
-    cap:'Рейн, Эльба, Дунай — реки в немецком почти всегда мужского рода, кроме тех, что кончаются на -e и -a: die Elbe, die Donau.',
+    cap:'Рейн, Эльба, Дунай: реки в Германии чаще женского рода, die Elbe, die Donau, die Mosel. Мужских немного, запомни der Rhein и der Main.',
     wohin:'Wir gehen an den Fluss.', wo:'Wir sitzen am Fluss.',
     words:[
       { art:'die', de:'Brücke',      ru:'мост',      ic:'weg' },
@@ -126,7 +126,7 @@ const GUIDE = [
 },
 {
   key:'tiere', tab:'Tiere', title:'Животные',
-  note:'Внимание на род: das Eichhörnchen и das Reh — средний, потому что уменьшительные на -chen всегда das.',
+  note:'Внимание на род: das Eichhörnchen — средний, потому что слова на -chen всегда das. Das Reh тоже средний, но его надо просто запомнить.',
   items:[
     { art:'der', de:'Vogel',         pl:'die Vögel',           ru:'птица',   ic:'vogel',         ex:'Ein Vogel singt im Baum.',        exru:'Птица поёт на дереве.' },
     { art:'der', de:'Fisch',         pl:'die Fische',          ru:'рыба',    ic:'fisch',         ex:'Im See gibt es viele Fische.',    exru:'В озере много рыбы.' },
@@ -211,7 +211,7 @@ const GRAMMATIK = [
   id:'komposita',
   no:'02',
   title:'Составные слова: конструктор природы',
-  lead:'Немецкий не заимствует — он склеивает. Род и множественное берутся от <b>последнего</b> слова, ударение падает на <b>первое</b>.',
+  lead:'Немецкий обожает склеивать слова. Род и множественное берутся от <b>последнего</b> слова, ударение падает на <b>первое</b>.',
   chain:[
     { a:'der Wald', b:'der Weg',    r:'der Waldweg',      ru:'лесная тропа' },
     { a:'das Wasser', b:'der Fall', r:'der Wasserfall',   ru:'водопад' },
@@ -298,7 +298,7 @@ const NOTIZ = {
 const DIALOG = [
   { who:'A', de:'Wohin gehen wir am Wochenende?',                    ru:'Куда пойдём в выходные?' },
   { who:'B', de:'Ich möchte in die Berge. Oder an den See.',         ru:'Я хочу в горы. Или на озеро.' },
-  { who:'A', de:'In den Bergen war ich letztes Jahr. Fahren wir an den See!', ru:'В горах я был в прошлом году. Поедем на озеро!' },
+  { who:'A', de:'In den Bergen war ich letztes Jahr. Fahren wir an den See!', ru:'В горах я была в прошлом году. Поедем на озеро!' },
   { who:'B', de:'Gut. Nimmst du das Zelt mit?',                      ru:'Хорошо. Ты возьмёшь палатку?' },
   { who:'A', de:'Ja, und den Rucksack. Hast du eine Karte?',         ru:'Да, и рюкзак. У тебя есть карта?' },
   { who:'B', de:'Ich habe eine App. Aber im Wald gibt es kein Netz.',ru:'У меня есть приложение. Но в лесу нет связи.' },

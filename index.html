@@ -6,11 +6,184 @@
 <title>IN DER NATUR — немецкая лексика: на природе</title>
 <meta name="description" content="Немецкий язык, тема «На природе»: шесть сред обитания, полевой определитель на 62 слова, предлоги места Wohin/Wo, составные слова и множественное число.">
 <meta name="theme-color" content="#0C0C0C">
+<script defer src="assets/js/gsap-bundle.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230C0C0C'/><rect x='4' y='4' width='24' height='24' fill='none' stroke='%23FFCB05' stroke-width='3'/></svg>">
+<style data-polish>
+/* --- readable small print, solid header --- */
+:root{--muted:#645F56}
+.masthead{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+.mast__burger{width:44px;height:44px;padding:0 6px}
+.cover__kicker,.cover__meta,.cover__scroll,.shead__no,.gblock__no,.h4,.drawer a b,.hab__num,.hab__model i,.hab__w small,.artkey,.key,.card__art,.card__pl,.gtab th,.gtab .gtr,.fig__t,.dlg__who,.quiz__meta,.opt small{font-size:12px}
+.mast__nav,.tab,.artkey__hint,.chainrow small,.btn,.card__pl,.gtab .gtr{font-size:13px}
+.cover__kicker,.cover__meta,.hab__model i,.fig__t,.quiz__lead,.quiz__meta,.card__art,.colophon__t{letter-spacing:.1em}
+.btn{letter-spacing:.06em;min-height:46px}
+.cover__meta{color:rgba(255,255,255,.82)}
+.hab__ru,.hab__w small,.fig__t,.colophon{color:#A8A296}
+.nline__ru,.card__ex{font-size:15px}
+.tab{min-height:46px}
+/* yellow on paper is unreadable: the number is ink, yellow stays as a bar */
+.sec:not(.sec--dark) .shead__no,.gblock__no{color:var(--ink);font-weight:700;display:flex;align-items:center;gap:10px}
+.sec:not(.sec--dark) .shead__no::before,.gblock__no::before{content:"";width:26px;height:4px;background:var(--accent)}
+.drawer a b{color:var(--ink);background:var(--accent);padding:3px 7px;letter-spacing:.06em}
+.gwarn{border:1px solid rgba(255,203,5,.55);border-left-width:1px}
+.dek,.shead__t,.gblock__t,.h3,.nline__de,.quiz__q,.fall__r,.hab__model b,.fig__de{text-wrap:balance}
+.cols p,.shead__d,.hab__cap,.gblock__l,.gwarn,.fall__y,.card__ex,.cover__deck,.nline__ru{text-wrap:pretty}
+.fig__de{overflow-wrap:anywhere}
+.fig__v b{font-variant-numeric:lining-nums}
+:is(a,button,.nline,.chainrow,.gtab tr,.fall__r,.fig__de):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sec--dark :focus-visible{outline-color:var(--accent)}
+@media (max-width:480px){.hab__w{padding:14px 4px}.hab__w span{font-size:14px}}
+
+@media (min-width:1000px){
+  .cover{padding-inline:max(var(--pad),calc((100vw - 1100px)/2))}
+  .cover__scroll{right:max(var(--pad),calc((100vw - 1100px)/2))}
+  .cover__deck{max-width:46ch}
+  .hab__canvas{aspect-ratio:14/5}
+  .shead__d{max-width:62ch}.chain{grid-template-columns:1fr 1fr;column-gap:48px}
+  .notiz .nline{padding-block:14px}
+  .figures{grid-template-columns:repeat(4,1fr)}.fig__v b{font-size:58px}.fig{padding:28px 22px}
+  .dlg,.quiz{padding:32px}
+}
+
+/* --- hikers: Wohin = they walk in, Wo = they are there --- */
+.hab__fig .trek{position:absolute;left:0;right:0;bottom:4.5%;height:clamp(58px,8.4vw,112px);z-index:2;pointer-events:none}
+.trek .pair{position:absolute;bottom:0;left:var(--x);height:100%;width:auto;overflow:visible;transform:translateX(-50%)}
+.trek .ring{position:absolute;left:var(--x);bottom:-6%;width:clamp(110px,15vw,200px);height:26%;transform:translateX(-50%);border:2.5px dashed var(--accent);border-radius:50%;opacity:0}
+.trek.stay .ring{opacity:1}
+.trek .steps{position:absolute;left:0;bottom:-3%;width:calc(var(--x) - clamp(34px,5vw,66px));height:14%;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16'%3E%3Cg fill='%23FFCB05' stroke='%2314140F' stroke-width='1'%3E%3Cellipse cx='11' cy='4.500' rx='7' ry='3'/%3E%3Cellipse cx='33' cy='11.500' rx='7' ry='3'/%3E%3C/g%3E%3C/svg%3E") right center/auto 100% repeat-x}
+.trek.go .steps{opacity:1}
+.pair .lg{transform-box:view-box}
+.hab__model button{position:relative}
+.hab__model button::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.hab__model button.lit{background:#22211C}.hab__model button.lit::before{transform:none}
+.pp{color:var(--accent);text-decoration:none}
+
+/* --- compounds: the last word gives the article --- */
+.ar{font-weight:700;display:inline-block}
+.ar-der{color:var(--der)}.ar-die{color:var(--die)}.ar-das{color:var(--das)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hab__model button{transition:background .3s}.hab__model button::before{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .trek .ring,.trek .steps{transition:opacity .35s}
+  @keyframes legA{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+  @keyframes legB{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+  @keyframes bob{50%{transform:translateY(-2.5px)}}
+  .walk .la{animation:legA .52s ease-in-out infinite}.walk .lb{animation:legB .52s ease-in-out infinite}
+  .walk .hk{animation:bob .26s ease-in-out infinite}.walk .hk+.hk .lg{animation-delay:-.2s}
+  @media (hover:hover) and (pointer:fine){
+    .card.in:hover{transform:translateY(-3px);transition-delay:0s!important}
+    .hab__w .ico{transition:transform .3s cubic-bezier(.22,1,.36,1)}.hab__w:hover .ico{transform:translateY(-3px) scale(1.12)}
+    .fall{transition:transform .25s cubic-bezier(.22,1,.36,1)}.fall:hover{transform:translateY(-3px)}
+  }
+  .btn:active,.tab:active,.hab__w:active,.card.in:active,.opt:active:not(:disabled){transform:scale(.97)}
+  /* cover: the sun hour, the title climbs over the ridge */
+  @keyframes ridge{from{clip-path:inset(0 0 100% 0);transform:translateY(.35em)}to{clip-path:inset(-10% -10% -20% -10%);transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}}
+  @keyframes zoom{from{transform:scale(1.07)}}
+  @keyframes bar{from{transform:scaleX(0)}}
+  .cover__img{animation:zoom 1.6s cubic-bezier(.22,1,.36,1) both}
+  .cover__title{animation:ridge .9s cubic-bezier(.22,1,.36,1) .12s both}
+  .cover__kicker{animation:rise .5s cubic-bezier(.22,1,.36,1) both}.cover__kicker .rule{transform-origin:0 50%;animation:bar .6s cubic-bezier(.22,1,.36,1) .2s both}
+  .cover__deck{animation:rise .55s cubic-bezier(.22,1,.36,1) .4s both}.cover__meta{animation:rise .55s cubic-bezier(.22,1,.36,1) .52s both}
+  .card.open .card__ex{animation:rise .3s cubic-bezier(.22,1,.36,1)}
+  @keyframes strike{from{text-decoration-color:transparent}}
+  .fall.in .fall__w{animation:strike .6s ease .35s both}.fall.in .fall__r{animation:rise .4s cubic-bezier(.22,1,.36,1) .5s both}
+  @keyframes soft{45%{transform:scale(1.025)}}
+  @keyframes miss{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+  .opt.ok{animation:soft .42s ease}.opt.no{animation:miss .38s ease-in-out}
+}
+
+/* ==== phone, texture, photo ==== */
+:root{--txp:url(media/tx-paper.webp);--dot:url(media/tx-half.webp);--out:cubic-bezier(.22,1,.36,1);--veil:linear-gradient(rgba(247,245,240,.45),rgba(247,245,240,.45));
+  --torn:polygon(0 0,100% 0,100% calc(100% - 10px),93% calc(100% - 2px),86% calc(100% - 11px),77% calc(100% - 3px),69% calc(100% - 10px),60% calc(100% - 1px),51% calc(100% - 9px),42% calc(100% - 2px),33% calc(100% - 11px),24% calc(100% - 3px),15% calc(100% - 9px),7% calc(100% - 1px),0 calc(100% - 8px))}
+html,body{overflow-x:clip}
+body,.masthead{background:var(--veil),var(--txp) 0 0/256px,var(--paper)}.sec--paper{background:var(--txp) 0 0/256px,var(--paper-2)}.sec--dark{background:var(--txp) 0 0/256px,#10110F}
+.cover__grain,.grainy::after{display:none}
+.cover__kicker,.cover__meta,.shead__no,.gblock__no,.h4,.drawer a b,.hab__num,.hab__model i,.hab__w small,.artkey,.key,.card__art,.card__pl,.gtab th,.gtab .gtr,.fig__t,.dlg__who,.quiz__meta,.opt small{font-size:13px;letter-spacing:.04em}
+.sec{padding:68px 0}
+
+/* cover: a yellow frame, a real mountain, two hikers walk in and the case changes */
+.cover{--h:clamp(400px,54svh,500px);display:block;min-height:0;padding:12px 12px 22px;background:var(--dot) 0 0,var(--accent);color:var(--ink);overflow:hidden}
+.cover__img,.cover__shade{display:none}
+.cov{position:relative;height:var(--h);overflow:hidden;background:#C9CED0}
+.cov img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:74% 100%}
+.cov__walk{position:absolute;inset:0}.cov__walk svg{position:absolute;left:16%;bottom:12px;height:104px;width:auto;overflow:visible;filter:drop-shadow(0 5px 3px rgba(10,20,5,.5))}
+.cov__walk i{position:absolute;left:9%;bottom:4px;width:172px;height:34px;border:3px dashed var(--accent);border-radius:50%}
+.cover__inner{position:static;max-width:none;background:var(--veil),var(--txp) 0 0/256px,var(--paper);padding:20px 18px 18px}
+.cover__kicker{position:absolute;left:28px;right:24px;top:27px;margin:0;color:var(--ink);font-weight:600;white-space:nowrap;letter-spacing:0;text-transform:none;font-size:14px;gap:9px;text-shadow:0 0 6px #fff}.cover__kicker .rule{width:22px;background:var(--ink)}
+.cover__title{position:absolute;left:26px;top:58px;margin:0;font-size:clamp(68px,20vw,150px);line-height:.92;color:var(--ink);text-shadow:none;animation:none!important}
+.cas{display:inline-block;background:var(--dot) 0 0,var(--accent);padding:0 .1em .06em;margin:0 -.04em;perspective:600px;vertical-align:baseline;line-height:.86}.cas>span{display:inline-block}
+.cover__deck{font-size:18px;color:var(--ink);line-height:1.42;margin:0 0 12px;max-width:none}
+.cover__meta{color:var(--muted);border-top-color:var(--rule);font-size:13px;text-transform:none;letter-spacing:0;padding-top:10px;gap:2px 18px}
+.cover__scroll{display:flex!important;position:static;writing-mode:horizontal-tb;align-items:center;justify-content:center;gap:12px;min-height:58px;margin-top:12px;background:var(--ink);color:#fff;font:700 17px/1 var(--ff-u);letter-spacing:0;text-transform:none;box-shadow:0 5px 0 #6D5700;transition:transform .16s var(--out),box-shadow .16s}
+.cover__scroll::after{content:"";width:9px;height:9px;border:solid var(--accent);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.cover__scroll:active{transform:translateY(4px) scale(.985);box-shadow:0 1px 0 #6D5700}
+.dek{font-size:clamp(30px,8vw,44px)}
+.note{border-left:0;padding:20px 18px;background:var(--dot) 0 0,var(--accent);color:var(--ink);rotate:-.6deg;box-shadow:0 14px 14px -12px rgba(60,50,10,.6)}
+.btn{min-height:54px;font-size:15px;letter-spacing:.01em;text-transform:none}.btn:active{transform:scale(.97)}
+.btn:not(.btn--ghost){background:var(--ink);color:#fff;border-color:var(--ink)}.btn--solid{min-height:58px;padding-inline:44px;font-size:18px}
+
+/* habitats: plates torn out of an atlas */
+.hab{padding:0 0 56px;border-top:0}
+.hab__fig{clip-path:var(--torn)}.hab__canvas{aspect-ratio:1/.84}.hab__fig .trek{height:112px;bottom:8%}
+.hab__num{font-size:20px;padding:12px 16px;left:16px;font-family:var(--ff-d);background:var(--dot) 0 0,var(--accent)}
+.hab__de{font-size:clamp(46px,13vw,64px)}.hab__art{font-size:18px;letter-spacing:.02em;text-transform:none}.hab__ru{font-size:16px;letter-spacing:0;text-transform:none}
+.hab__cap{font-size:17px}.hab__model{border:0;gap:10px;background:none}
+.hab__model button{min-height:92px;background:#1E1F1B;padding:17px 18px;transition:background .3s,transform .2s var(--out)}.hab__model button:active{transform:scale(.98)}
+.hab__model b{font-size:24px}.hab__model i{font-size:15px;text-transform:none;letter-spacing:0}
+.hab__model button.lit{background:var(--dot) 0 0,var(--accent)}.hab__model button.lit :is(i,b,.pp){color:var(--ink)}.hab__model button.lit::before{display:none}.hab__model button.lit .pp{font-weight:700;border-bottom:3px solid var(--ink)}
+.hab__w{padding:16px 4px;min-height:118px;background:#161714}.hab__w .ico{width:42px;height:42px}.hab__w span{font-size:15.500px}.hab__w small{letter-spacing:0}
+
+/* field guide */
+.bird{position:relative;margin:0 0 26px;height:250px;rotate:-1.200deg}
+.bird img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;clip-path:polygon(1% 4%,16% 0,34% 3%,55% 0,76% 4%,99% 1%,100% 96%,82% 100%,61% 96%,40% 100%,20% 97%,0 100%)}
+.bird span{position:absolute;left:14px;bottom:-12px;background:#fff;font:700 26px/1 var(--ff-d);padding:13px 18px 15px;box-shadow:0 10px 12px -6px rgba(20,20,15,.5);rotate:2deg}.bird b{color:var(--der)}
+.key{font-size:15px;padding:5px 12px}.artkey__hint{font-size:14px}
+.tab{min-height:52px;font-size:16px;letter-spacing:0}.tab.on{background:var(--dot) 0 0,var(--accent)}
+.card{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--txp) 0 0/256px,#fff;padding:18px 12px 16px 20px;border:0;box-shadow:0 1px 0 rgba(20,20,15,.15),0 14px 16px -14px rgba(20,20,15,.6)}
+.card .ico{width:64px;height:64px}.card__art{font-size:16px;text-transform:none;font-weight:700}.card__de{font-size:22px}.card__ru{font-size:16px}.card__pl{font-size:14px;letter-spacing:0}
+
+/* lab */
+.gtab td{font-size:19px}.gtab .gtr{font-size:14px}.chainrow{padding:15px 0}.chainrow em{font-size:18px}.chainrow strong{font-size:25px}.chainrow small{font-size:15px}
+.gwarn{border:0!important;background:var(--dot) 0 0,var(--accent);color:var(--ink);clip-path:var(--torn);padding:20px 18px 30px;font-size:16.500px}
+.fall{border:0;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--txp) 0 0/256px,#fff;box-shadow:0 14px 16px -14px rgba(20,20,15,.6);padding:20px 18px}.fall__r{font-size:24px}.fall__y{font-size:16px}
+
+/* numbers: thirty-two trees of a hundred */
+.figures{border:0;gap:12px;background:none}.fig{background:#1A1B17;padding:26px 20px 28px;position:relative;overflow:hidden}.fig__v b{font-size:84px}.fig__de{font-size:20px}.fig__ru{font-size:17px}.fig__t{text-transform:none;font-size:15px}
+.fig__bar{height:10px}
+.wood{display:grid;grid-template-columns:repeat(20,1fr);gap:4px 2px;margin:4px 0 0}.wood svg{width:100%;height:auto;fill:#3B3D35}.wood svg.on{fill:var(--accent)}
+.fig:has(.wood) .fig__bar{display:none}
+
+/* field note: a lined notebook with a photo clipped to it */
+.notiz{position:relative;background:repeating-linear-gradient(transparent 0 33px,rgba(46,111,158,.17) 33px 34px),linear-gradient(90deg,transparent 21px,rgba(180,72,63,.4) 21px 22px,transparent 22px),var(--txp) 0 0/256px,#FFFDF6;margin-inline:-8px;padding:22px 16px 26px 32px;box-shadow:0 22px 24px -18px rgba(20,20,15,.7)}
+.walkph{position:relative;width:200px;margin:18px 0 20px auto;background:#fff;padding:9px 9px 34px;rotate:4deg;box-shadow:0 14px 16px -8px rgba(20,20,15,.55)}
+.walkph img{width:100%;height:214px;object-fit:cover}
+.walkph::before{content:"";position:absolute;left:28px;top:-15px;width:17px;height:46px;border:3.500px solid #8A8D90;border-radius:10px;border-bottom-color:transparent}
+.nline,.nline:hover,.nline.on{border-left:0}.nline{padding:12px 6px}.nline.on{background:rgba(255,203,5,.45)}.nline__de{font-size:20px}.nline__ru{font-size:16px}
+.dlg{border:0;background:var(--veil),var(--txp) 0 0/256px,#fff;box-shadow:0 18px 20px -16px rgba(20,20,15,.6)}.dlg .nline__de{font-size:19px}.dlg__who{font-size:15px;font-weight:700;text-transform:none;letter-spacing:0}
+.quiz{border:0;background:var(--veil),var(--txp) 0 0/256px,#fff;box-shadow:0 0 0 10px var(--accent),0 26px 26px -8px rgba(20,20,15,.45)}.quiz__lead{font-size:16px;letter-spacing:0;text-transform:none}
+.quiz__ico{width:116px;height:116px}.opt{min-height:60px;font-size:20px;border-width:2px}
+@media (max-width:374px){.cover__kicker{font-size:12.500px}.cov__walk svg{height:88px}}
+@media (min-width:760px){
+  .cover{--h:min(66svh,620px);padding:18px 18px 30px}.cov img{object-position:50% 78%}.cover__kicker{left:48px;top:44px;font-size:17px}.cover__title{left:46px;top:84px;font-size:clamp(100px,13vw,190px)}
+  .cov__walk svg{left:30%;height:150px;bottom:18px}.cov__walk i{left:calc(30% - 20px);width:240px;height:44px;bottom:6px}
+  .cover__inner{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:26px 30px}.cover__deck{font-size:21px;margin:0}.cover__meta{border-top:0;border-left:1px solid var(--rule);padding:4px 0 4px 26px;display:grid}
+  .cover__scroll{width:max-content;padding-inline:44px;margin-inline:auto}
+  .hab__canvas{aspect-ratio:14/5}.hab__model{gap:14px}.bird{height:340px;max-width:620px}.walkph{float:right;margin:0 0 16px 26px}.notiz{margin:0;padding:34px 34px 36px 46px}
+  .hab__w{min-height:132px}
+}
+.cover{--h:clamp(372px,49svh,500px)}
+.trek .ring{width:168px;height:30%}
+@media (max-width:759px){.chainrow strong{flex:0 0 100%}}
+@media (min-width:760px){.cover{--h:min(66svh,620px)}.trek .ring{width:210px}}
+.walkph{width:calc(100% - 14px);margin:22px 4px 24px;rotate:2deg}.walkph img{height:220px;object-position:50% 60%}
+@media (min-width:760px){.cover__title{color:#fff;text-shadow:0 4px 0 rgba(20,20,15,.55)}.cas{color:var(--ink);text-shadow:none}.cover__kicker{color:#fff;text-shadow:0 1px 4px #000}.cover__kicker .rule{background:var(--accent)}.walkph{width:220px;margin:0 0 16px 26px}.walkph img{height:250px}}
+/* ==== end ==== */
+</style>
 </head>
 <body>
 
@@ -48,16 +221,17 @@
   <canvas class="cover__img" id="coverCanvas" aria-label="Панорама горного хребта на рассвете"></canvas>
   <div class="cover__grain" aria-hidden="true"></div>
   <div class="cover__shade" aria-hidden="true"></div>
+  <div class="cov" aria-hidden="true"><img src="media/ph-alps.webp" alt="" width="680" height="680" decoding="async"><div class="cov__walk"></div></div>
   <div class="cover__inner">
     <p class="cover__kicker"><span class="rule"></span>Lexica · Выпуск 12 · Deutsch A1—B1</p>
-    <h1 class="cover__title">In der<br>Natur</h1>
+    <h1 class="cover__title" aria-label="In der Natur">In <span class="cas"><span>der</span></span><br>Natur</h1>
     <p class="cover__deck">Шесть сред обитания, 62 слова с полевыми иллюстрациями и главный механизм темы: предлоги, которые меняют падеж вместе со смыслом.</p>
     <div class="cover__meta">
       <span>Текст и разбор — методика Lexica</span>
-      <span>Иллюстрации сгенерированы кодом</span>
+      <span>Фото: Pexels. Иллюстрации: код</span>
     </div>
   </div>
-  <p class="cover__scroll" aria-hidden="true">Листайте вниз</p>
+  <a class="cover__scroll" href="#lebensraeume">Листайте вниз</a>
 </section>
 
 <!-- ============ INTRO ============ -->
@@ -95,6 +269,7 @@
       <p class="shead__d">62 слова с иллюстрациями, артиклем, формой множественного числа и примером. Нажмите на карточку — слово прозвучит, пример раскроется.</p>
     </header>
 
+    <div class="bird" aria-hidden="true"><img src="media/ph-bird.webp" alt="" width="640" height="480" loading="lazy" decoding="async"><span lang="de"><b>der</b> Vogel</span></div>
     <div class="artkey">
       <span>Род:</span>
       <i class="key key--der">der</i><i class="key key--die">die</i><i class="key key--das">das</i>
@@ -150,6 +325,7 @@
           <button class="btn" id="playNotiz"><span>Прослушать целиком</span></button>
           <button class="btn btn--ghost" id="stopNotiz"><span>Стоп</span></button>
         </div>
+        <div class="walkph" aria-hidden="true"><img src="media/ph-path.webp" alt="" width="400" height="500" loading="lazy" decoding="async"></div>
         <div id="notizLines"></div>
       </article>
 
@@ -202,7 +378,7 @@
 <footer class="colophon">
   <div class="wrap">
     <p class="colophon__t">Lexica · Выпуск 12 — In der Natur</p>
-    <p class="colophon__n">Все иллюстрации и панорамы сгенерированы кодом в браузере: пейзажи — послойный фрактальный шум на canvas, значки — штриховые SVG. Внешних изображений нет. Озвучка — Web Speech API, голос <span>de-DE</span>.</p>
+    <p class="colophon__n">Иллюстрации и панорамы сред сгенерированы кодом в браузере: пейзажи — послойный фрактальный шум на canvas, значки — штриховые SVG. Фотографии: Pexels. Озвучка — Web Speech API, голос <span>de-DE</span>.</p>
     <p class="colophon__n">Самостоятельный учебный проект. Не связан ни с одним издательством.</p>
   </div>
 </footer>
@@ -213,5 +389,123 @@
 <script src="assets/js/scenes.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+<script data-polish>
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(.22,1,.36,1)', IO = 'IntersectionObserver' in window, canPlay = !still && IO && !!Element.prototype.animate;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* the rule: wohin = two hikers walk into the landscape, wo = they are already in it */
+  function trek(){
+    function leg(c, d){ return '<g class="lg ' + c + '" style="transform-origin:20px 52px"><path stroke-width="8" d="' + d + '"/><path stroke="#F7F5F0" stroke-width="3.600" d="' + d + '"/></g>'; }
+    function hiker(x, pack, hat){
+      return '<g transform="translate(' + x + ' 0)"><g class="hk">' + leg('la', 'M18 52 16 79h6') + leg('lb', 'M23 52 26 79h6') + '<path class="bd" d="M12 28q8-5 16 0l2 26H11z"/><path class="pk" fill="' + pack + '" d="M12 26H3q-4 2-4 8v12q0 5 5 5h8z"/><path class="arm" d="M24 32 34 44M35 36v44"/><circle class="bd" cx="21" cy="15" r="8.500"/><path class="ht" fill="' + hat + '" d="M10 12h24l-3-3h-3q-1-6-7-6t-7 6h-2z"/></g></g>';
+    }
+    var DRAW = '<g fill="none" stroke="#14140F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + hiker(6, '#FFCB05', '#B4483F') + hiker(56, '#B4483F', '#FFCB05') + '</g>';
+    var X = ['54%', '58%', '42%', '56%', '52%', '55%'];
+    $$('#habitats .hab').forEach(function(h, n){
+      var fig = $('.hab__fig', h), model = $('.hab__model', h), bs = $$('button', model); if(!fig || bs.length !== 2) return;
+      [/\b(in|an|auf) (den|die)\b/, /\b(im|am|in den|an der|auf der)\b/].forEach(function(re, i){ var b = $('b', bs[i]); b.innerHTML = b.textContent.replace(re, '<u class="pp">$&</u>'); });
+      var t = document.createElement('div'); t.className = 'trek stay'; t.setAttribute('aria-hidden', 'true'); t.style.setProperty('--x', X[n % X.length]);
+      t.innerHTML = '<div class="steps"></div><div class="ring"></div><svg class="pair" viewBox="0 0 108 82">' + DRAW + '</svg>';
+      $$('.bd', t).forEach(function(e){ e.setAttribute('fill', '#F7F5F0'); }); fig.appendChild(t);
+      var pair = $('.pair', t), ring = $('.ring', t), steps = $('.steps', t), live = [], timer = 0, touched = false;
+      function clear(){ clearTimeout(timer); live.forEach(function(a){ a.onfinish = null; a.cancel(); }); live = []; pair.classList.remove('walk'); }
+      function lit(i){ bs.forEach(function(b, k){ b.classList.toggle('lit', k === i); }); }
+      function mark(i){ var u = $('.pp', bs[i]); if(u && canPlay) live.push(u.animate([{opacity:.2}, {opacity:1}], {duration:500, easing:'ease'})); }
+      function wo(){
+        lit(1); mark(1); t.classList.remove('go'); t.classList.add('stay');
+        if(!canPlay) return;
+        live.push(ring.animate([{transform:'translateX(-50%) scale(1.7)', opacity:0}, {transform:'translateX(-50%) scale(1)', opacity:1}], {duration:520, easing:EASE}));
+        live.push(pair.animate([{transform:'translateX(-50%)'}, {transform:'translate(-50%,-9%)'}, {transform:'translateX(-50%)'}], {duration:360, easing:'ease-in-out'}));
+      }
+      function wohin(then){
+        lit(0); mark(0); t.classList.add('go'); t.classList.remove('stay');
+        if(!canPlay) return;
+        var r = fig.getBoundingClientRect(), p = pair.getBoundingClientRect(), D = 1900, from = -(p.right - r.left + 10);
+        pair.classList.add('walk');
+        var a = pair.animate([{transform:'translateX(calc(-50% + ' + from + 'px))'}, {transform:'translateX(-50%)'}], {duration:D, easing:'cubic-bezier(.3,.2,.45,1)', fill:'backwards'});
+        live.push(a, steps.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0 0 0)'}], {duration:D, easing:'cubic-bezier(.3,.2,.45,1)', fill:'backwards'}));
+        a.onfinish = function(){ pair.classList.remove('walk'); if(then) timer = setTimeout(then, 350); };
+      }
+      bs[0].addEventListener('click', function(){ touched = true; clear(); wohin(); });
+      bs[1].addEventListener('click', function(){ touched = true; clear(); wo(); });
+      if(canPlay){
+        pair.style.visibility = 'hidden'; ring.style.visibility = 'hidden';
+        new IntersectionObserver(function(es, o){ if(!es[0].isIntersecting) return; o.disconnect(); pair.style.visibility = ring.style.visibility = ''; if(!touched){ clear(); wohin(wo); } }, {threshold:.6}).observe(fig);
+      }
+    });
+  }
+
+  /* compounds: the article of the last word flies to the result */
+  function chain(){
+    var rows = $$('.chainrow'); if(!rows.length) return;
+    function tag(e){ var m = /^(der|die|das) (.+)$/.exec(e.textContent.trim()); if(!m) return null; var a = document.createElement('span'); a.className = 'ar ar-' + m[1]; a.textContent = m[1]; e.textContent = ' ' + m[2]; e.insertBefore(a, e.firstChild); return a; }
+    var io = canPlay && new IntersectionObserver(function(es){ es.filter(function(e){ return e.isIntersecting; }).forEach(function(e, i){ io.unobserve(e.target); fly(e.target, 250 + i*160); }); }, {threshold:1});
+    function fly(row, at){
+      var f = row._b.getBoundingClientRect(), t = row._r.getBoundingClientRect(), x = f.left - t.left, y = f.top - t.top;
+      row._r.animate([{transform:'translate(' + x + 'px,' + y + 'px)', opacity:0}, {transform:'translate(' + x + 'px,' + y + 'px)', opacity:1, offset:.1}, {transform:'translate(' + x*.45 + 'px,' + (y*.45 - 20) + 'px) scale(1.15)', offset:.6}, {transform:'none', opacity:1}], {duration:640, delay:at, easing:'cubic-bezier(.45,0,.25,1)', fill:'backwards'});
+    }
+    rows.forEach(function(row){
+      var em = $$('em', row), s = $('strong', row); if(em.length !== 2 || !s) return;
+      row._b = tag(em[1]); row._r = tag(s); if(!row._b || !row._r || !canPlay) return;
+      io.observe(row); row.addEventListener('click', function(){ fly(row, 0); });
+    });
+  }
+
+  function keys(){ $$('.nline,.chainrow,.gtab tbody tr,.fall__r,.fig__de').forEach(function(e){ e.tabIndex = 0; if(e.tagName !== 'TR') e.setAttribute('role', 'button'); }); }
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.nline,.chainrow,.gtab tr,.fall__r,.fig__de')){ e.preventDefault(); e.target.click(); }
+  });
+  [trek, chain, keys].forEach(function(f){ try{ f(); }catch(e){ if(window.console) console.warn(e); } });
+})();
+</script>
+<script data-polish>
+(function(){
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var still = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the same two hikers as in the habitats */
+  var host = $('.cov__walk'), src = $('.trek .pair'), pair;
+  if(host && src){ pair = src.cloneNode(true); pair.removeAttribute('style'); pair.setAttribute('class', 'cpair'); host.innerHTML = '<i></i>'; host.appendChild(pair); }
+  /* a third of the country is forest: count the trees */
+  var fig = $('#figures .fig'), bar = fig && $('.fig__bar', fig), v = fig && parseInt($('.fig__v b', fig).textContent, 10), wood;
+  if(bar && v === 32){
+    wood = document.createElement('div'); wood.className = 'wood'; wood.setAttribute('aria-hidden', 'true');
+    for(var i = 0, h = ''; i < 100; i++) h += '<svg viewBox="0 0 12 18"' + (i < v ? ' class="on"' : '') + '><path d="M6 0l5 8H9l3 6H7v4H5v-4H0l3-6H1z"/></svg>';
+    wood.innerHTML = h; bar.parentNode.insertBefore(wood, bar);
+  }
+  if(still) return;
+  function init(){
+    var G = window.gsap; if(!G || !window.ScrollTrigger) return; G.registerPlugin(ScrollTrigger);
+    var cov = $('.cov'), cas = $('.cas>span'), title = $('.cover__title'), ring = $('.cov__walk i'), tl;
+    if(cov && cas && pair){
+      /* wohin: into the frame, Akkusativ. They stand still: wo, Dativ */
+      var walk = function(){
+        if(tl) tl.kill();
+        cas.textContent = 'die'; pair.classList.add('walk');
+        tl = G.timeline().set(cas, {rotationX:0, opacity:1}).set(ring, {opacity:0})
+          .fromTo(pair, {x:-(pair.getBoundingClientRect().width + cov.clientWidth*.3)}, {x:0, duration:2.3, ease:'sine.out'}, .15)
+          .call(function(){ pair.classList.remove('walk'); }, null, 2.4)
+          .to(cas, {rotationX:90, opacity:0, transformOrigin:'50% 100%', duration:.16, ease:'power2.in'}, 2.45).call(function(){ cas.textContent = 'der'; }, null, 2.62)
+          .fromTo(cas, {rotationX:-90, transformOrigin:'50% 0'}, {rotationX:0, opacity:1, duration:.5, ease:'back.out(2.6)', immediateRender:false}, 2.64)
+          .fromTo('.cas', {scale:1}, {scale:1.12, duration:.14, yoyo:true, repeat:1}, 2.66)
+          .fromTo(ring, {scale:1.8, opacity:0}, {scale:1, opacity:1, duration:.5, ease:'power3.out'}, 2.55)
+          .fromTo(pair, {y:0}, {y:-9, duration:.15, yoyo:true, repeat:1, ease:'power2.out'}, 2.6);
+      };
+      G.from('.cov img', {scale:1.18, transformOrigin:'60% 80%', duration:1.5, ease:'power3.out'}); G.from(title, {y:50, opacity:0, duration:.7, ease:'power3.out'});
+      walk(); cov.style.cursor = title.style.cursor = 'pointer'; [cov, title].forEach(function(e){ e.addEventListener('click', walk); });
+      G.to('.cov img', {yPercent:4, ease:'none', scrollTrigger:{trigger:cov, start:'top top+=70', end:'bottom top', scrub:true}});
+    }
+    if(wood) G.from($$('svg.on', wood), {fill:'#3B3D35', scale:.4, transformOrigin:'50% 100%', duration:.35, stagger:.035, ease:'back.out(3)', scrollTrigger:{trigger:wood, start:'top 84%'}});
+    $$('#figures .fig__v b').forEach(function(b){ G.from(b, {textContent:0, snap:{textContent:1}, duration:1.2, ease:'power2.out', scrollTrigger:{trigger:b, start:'top 88%'}}); });
+    if($('.bird')){ G.from('.bird span', {rotation:-18, scale:0, transformOrigin:'0 100%', duration:.6, ease:'back.out(2)', scrollTrigger:{trigger:'.bird', start:'top 55%'}}); G.fromTo('.bird img', {objectPosition:'60% 20%'}, {objectPosition:'60% 70%', ease:'none', scrollTrigger:{trigger:'.bird', start:'top bottom', end:'bottom top', scrub:true}}); }
+    if($('.walkph')) G.fromTo('.walkph', {rotation:-22, transformOrigin:'36px -10px'}, {rotation:0, duration:1.8, ease:'elastic.out(1.1,.3)', scrollTrigger:{trigger:'.walkph', start:'top 84%'}});
+    $$('.hab__fig').forEach(function(f){ G.fromTo(f, {y:46}, {y:0, duration:.9, ease:'power3.out', clearProps:'transform', scrollTrigger:{trigger:f, start:'top 92%'}}); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 </html>
